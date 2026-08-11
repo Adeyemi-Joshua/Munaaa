@@ -1,0 +1,738 @@
+/* =========================================================
+   1. RESET
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* the [hidden] attribute must always win over any component's own
+   display rule (e.g. .egg-modal { display: flex }) — otherwise a more
+   specific or later-declared class silently un-hides the element */
+[hidden] {
+  display: none !important;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+/* =========================================================
+   2. DESIGN TOKENS
+   ========================================================= */
+:root {
+  /* colors */
+  --color-ivory: #FBF6F1;
+  --color-blush: #F3E1DE;
+  --color-rose: #D8A7A0;
+  --color-gold: #C9A66B;
+  --color-wine: #5C1A26;
+  --color-text: #2B2320;
+  --color-text-muted: #8A7B72;
+
+  /* type */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+
+  /* spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* motion */
+  --transition-slow: 900ms ease;
+  --transition-medium: 500ms ease;
+  --transition-fast: 250ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-slow: 1ms;
+    --transition-medium: 1ms;
+    --transition-fast: 1ms;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* =========================================================
+   3. BASE
+   ========================================================= */
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-ivory);
+  color: var(--color-text);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: 0.02em;
+  margin-bottom: var(--space-lg);
+  color: var(--color-text);
+}
+
+/* focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-wine);
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   4. WELCOME SCREEN
+   ========================================================= */
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image:
+    linear-gradient(180deg, rgba(251, 246, 241, 0.55) 0%, rgba(243, 225, 222, 0.65) 100%),
+    url("Four.png");
+  background-size: cover;
+  background-position: center;
+  transition: opacity var(--transition-slow), visibility var(--transition-slow);
+}
+
+.welcome.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome__monogram {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.welcome__line {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.welcome__sub {
+  margin-top: var(--space-sm);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  text-transform: lowercase;
+}
+
+.welcome__enter {
+  margin-top: var(--space-lg);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: lowercase;
+  color: var(--color-wine);
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--color-wine);
+  border-radius: 999px;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.welcome__enter:hover {
+  background: var(--color-wine);
+  color: var(--color-ivory);
+}
+
+/* =========================================================
+   5. MAIN SITE / SCROLL REVEAL
+   ========================================================= */
+.site {
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+}
+
+.site.is-visible {
+  opacity: 1;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--transition-medium), transform var(--transition-medium);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   6. HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-xl) 8vw;
+}
+
+/* ambient gradient bloom — replaces a literal photo background.
+   Two soft radial gradients in the palette's rose/gold tones,
+   kept faint enough to stay atmosphere rather than decoration. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(216, 167, 160, 0.30), transparent 55%),
+    radial-gradient(circle at 85% 75%, rgba(201, 166, 107, 0.22), transparent 50%);
+}
+
+/* faint grain texture on top of the gradient, so the hero doesn't
+   look like a flat CSS effect — mimics fine paper/film grain */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero__text,
+.hero__image {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__text {
+  flex: 1 1 340px;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--color-wine);
+  margin-bottom: var(--space-sm);
+}
+
+.hero__heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.25;
+}
+
+.hero__image {
+  flex: 1 1 320px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.hero__photo {
+  width: min(380px, 80vw);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero__frame {
+  position: absolute;
+  top: 18px;
+  left: calc(50% - min(380px, 80vw) / 2 + 18px);
+  width: min(380px, 80vw);
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--color-gold);
+  border-radius: 4px;
+  z-index: 1;
+}
+
+/* =========================================================
+   7. ABOUT CARDS
+   ========================================================= */
+.about {
+  padding: var(--space-xl) 8vw;
+  background: var(--color-blush);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--color-ivory);
+  padding: var(--space-md);
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--color-gold);
+  transform: translateY(-4px);
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--color-wine);
+  margin-bottom: var(--space-xs);
+}
+
+.card__body {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+/* =========================================================
+   8. NURSING JOURNEY
+   ========================================================= */
+.journey {
+  padding: var(--space-xl) 8vw;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.journey__timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.journey__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  position: relative;
+}
+
+.journey__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  width: 1px;
+  height: var(--space-md);
+  background: var(--color-gold);
+  opacity: 0.5;
+}
+
+.journey__marker {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-wine);
+}
+
+.journey__label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+/* =========================================================
+   9. HER LITTLE THINGS
+   ========================================================= */
+.things {
+  padding: var(--space-xl) 8vw;
+  background: var(--color-blush);
+}
+
+.things__wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.things__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.things__tab {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  color: var(--color-text-muted);
+  padding: 0.4rem 0.9rem;
+  border-bottom: 1px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.things__tab:hover {
+  color: var(--color-wine);
+}
+
+.things__tab.is-active {
+  color: var(--color-wine);
+  border-color: var(--color-gold);
+}
+
+.things__link {
+  color: var(--color-wine);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-gold);
+  padding-bottom: 1px;
+  transition: color var(--transition-fast);
+}
+
+.things__link:hover,
+.things__link:focus-visible {
+  color: var(--color-gold);
+}
+
+.things__panel {
+  display: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--color-text);
+}
+
+.things__panel.is-active {
+  display: block;
+}
+
+.things__panel {
+  outline: none;
+  cursor: text;
+  min-height: 1.6em;
+}
+
+/* :empty only matches when there's truly no content — this is how
+   we show placeholder text without it being real, saveable content */
+.things__panel:empty::before {
+  content: attr(data-placeholder);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.things__panel:focus {
+  color: var(--color-wine);
+}
+
+/* =========================================================
+   10. GALLERY
+   ========================================================= */
+.gallery {
+  padding: var(--space-xl) 8vw;
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 180px;
+  gap: var(--space-sm);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gallery__item {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  transition: transform var(--transition-fast);
+}
+
+.gallery__item:hover,
+.gallery__item:focus-visible {
+  transform: scale(1.02);
+}
+
+.gallery__item--large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-medium);
+}
+
+.gallery__item--large:hover img,
+.gallery__item--large:focus-visible img {
+  transform: scale(1.04);
+}
+
+.gallery__item--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-gold);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 640px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery__item--large {
+    grid-column: span 2;
+  }
+}
+
+/* =========================================================
+   11. HARD DAYS
+   ========================================================= */
+.hard-days {
+  padding: var(--space-xl) 8vw;
+  text-align: center;
+  background: var(--color-wine);
+  color: var(--color-ivory);
+}
+
+.hard-days__trigger {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: var(--color-ivory);
+  border-bottom: 1px solid var(--color-gold);
+  padding-bottom: 4px;
+}
+
+.hard-days__message {
+  max-width: 500px;
+  margin: var(--space-md) auto 0;
+  font-size: 1rem;
+  color: var(--color-blush);
+}
+
+/* =========================================================
+   12. FINAL SECTION
+   ========================================================= */
+.final {
+  padding: var(--space-xl) 8vw;
+  text-align: center;
+}
+
+.final__mark {
+  display: inline-block;
+  color: var(--color-gold);
+  font-size: 1.2rem;
+  margin-bottom: var(--space-sm);
+}
+
+.final__text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--color-text-muted);
+}
+
+/* =========================================================
+   13. FOOTER / EASTER EGG TRIGGER
+   ========================================================= */
+.site-footer {
+  padding: var(--space-lg) 0;
+  display: flex;
+  justify-content: center;
+}
+
+.egg-trigger {
+  color: var(--color-blush);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.egg-trigger:hover {
+  color: var(--color-gold);
+}
+
+/* =========================================================
+   14. EASTER EGG MODAL
+   ========================================================= */
+.egg-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(43, 35, 32, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.egg-modal__content {
+  background: var(--color-ivory);
+  padding: var(--space-lg);
+  border-radius: 6px;
+  text-align: center;
+  max-width: 420px;
+}
+
+.egg-modal__found {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.8rem;
+  color: var(--color-wine);
+  margin-bottom: var(--space-sm);
+}
+
+.egg-modal__message {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+.egg-modal__close {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--color-wine);
+  border: 1px solid var(--color-wine);
+  border-radius: 999px;
+  padding: 0.5rem 1.5rem;
+}
+
+/* =========================================================
+   15. LIGHTBOX
+   ========================================================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.lightbox__image {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  font-size: 2rem;
+  color: var(--color-ivory);
+  line-height: 1;
+}
+
+/* =========================================================
+   17. MUSIC TOGGLE
+   ========================================================= */
+.music-toggle {
+  position: fixed;
+  top: var(--space-md);
+  right: var(--space-md);
+  z-index: 60;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(251, 246, 241, 0.6);
+  border: 1px solid var(--color-gold);
+  color: var(--color-wine);
+  opacity: 0.55;
+  backdrop-filter: blur(4px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.music-toggle:hover,
+.music-toggle:focus-visible {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.music-toggle__icon {
+  font-size: 1.1rem;
+  display: inline-block;
+}
+
+/* gentle spin while playing, paused (and reduced-motion) leave it still */
+.music-toggle.is-playing .music-toggle__icon {
+  animation: music-spin 6s linear infinite;
+}
+
+@keyframes music-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle.is-playing .music-toggle__icon {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   16. RESPONSIVE TWEAKS
+   ========================================================= */
+@media (max-width: 480px) {
+  .hero {
+    padding-top: var(--space-lg);
+    text-align: center;
+    justify-content: center;
+  }
+  .hero__text { order: 2; }
+  .hero__image { order: 1; }
+}

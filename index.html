@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muna</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= WELCOME SCREEN ================= -->
+  <div class="welcome" id="welcome">
+    <div class="welcome__monogram">M</div>
+    <p class="welcome__line welcome__line--1">welcome,</p>
+    <p class="welcome__line welcome__line--2">Muna🐆.</p>
+    <p class="welcome__sub">a little space made just for you.</p>
+    <button class="welcome__enter" id="enterBtn">enter <span aria-hidden="true">✦</span></button>
+  </div>
+
+  <!-- ================= MAIN SITE ================= -->
+  <main id="mainSite" class="site" aria-hidden="true">
+
+    <!-- discreet background music control -->
+    <button class="music-toggle reveal" id="musicToggle" aria-label="Play background music" aria-pressed="false">
+      <span class="music-toggle__icon" aria-hidden="true">♪</span>
+    </button>
+
+    <!-- replace assets/song.mp3 with a track you actually have the rights to use -->
+    <audio id="bgMusic" src="assets/song.mp3" loop preload="none"></audio>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__text reveal">
+        <p class="hero__eyebrow">for You💞,</p>
+        <h1 class="hero__heading">a little corner of the<br>internet that belongs to you.</h1>
+      </div>
+      <div class="hero__image reveal">
+        <img src="muna-hero.png" alt="A portrait of Muna" class="hero__photo">
+        <span class="hero__frame" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- ABOUT / THINGS THAT MAKE YOU, YOU -->
+    <section class="about" id="about">
+      <h2 class="section-heading reveal">things that make you, you</h2>
+      <div class="about__grid">
+
+        <article class="card reveal" tabindex="0">
+          <h3 class="card__title">your space</h3>
+          <p class="card__body">Quiet, unhurried, entirely her own — the kind of room that only makes sense to you</p>
+        </article>
+
+        <article class="card reveal" tabindex="0">
+          <h3 class="card__title">your nursing journey</h3>
+          <p class="card__body"> long hours, early mornings, pressure, and so much to learn. But every difficult day is shaping you into the nurse you're working to become.You're doing better than you think. 🤍</p>
+        </article>
+
+        <article class="card reveal" tabindex="0">
+          <h3 class="card__title">you little world</h3>
+          <p class="card__body">Small rituals, private thoughts, the things you don't say out loud but live by anyway.</p>
+        </article>
+
+        <article class="card reveal" tabindex="0">
+          <h3 class="card__title">the little things you love</h3>
+          <p class="card__body">You have this beautiful way of loving quietly — knowing your worth, protecting your peace, and choosing what feels right for you. Never lose that part of yourself. 🤍</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- NURSING JOURNEY -->
+    <section class="journey" id="journey">
+      <h2 class="section-heading reveal">the girl behind the scrubs</h2>
+      <ol class="journey__timeline">
+        <li class="journey__step reveal">
+          <span class="journey__marker" aria-hidden="true"></span>
+          <span class="journey__label">studying nursing</span>
+        </li>
+        <li class="journey__step reveal">
+          <span class="journey__marker" aria-hidden="true"></span>
+          <span class="journey__label">learning</span>
+        </li>
+        <li class="journey__step reveal">
+          <span class="journey__marker" aria-hidden="true"></span>
+          <span class="journey__label">growing</span>
+        </li>
+        <li class="journey__step reveal">
+          <span class="journey__marker" aria-hidden="true"></span>
+          <span class="journey__label">becoming the woman she wants to be</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- HER LITTLE THINGS -->
+    <section class="things" id="things">
+      <h2 class="section-heading reveal">her little things</h2>
+
+      <div class="things__wrapper reveal">
+        <div class="things__tabs" role="tablist" aria-label="Categories of things Muna loves">
+          <button class="things__tab is-active" role="tab" aria-selected="true" data-category="music">music</button>
+          <button class="things__tab" role="tab" aria-selected="false" data-category="movies">movies &amp; series</button>
+          <button class="things__tab" role="tab" aria-selected="false" data-category="food">food</button>
+          <button class="things__tab" role="tab" aria-selected="false" data-category="colors">colors</button>
+          <button class="things__tab" role="tab" aria-selected="false" data-category="places">places</button>
+          <button class="things__tab" role="tab" aria-selected="false" data-category="hobbies">hobbies</button>
+          <button class="things__tab" role="tab" aria-selected="false" data-category="joys">little joys</button>
+        </div>
+
+        <div class="things__panels">
+  <div class="things__panel" role="tabpanel" data-panel="music" contenteditable="true" data-placeholder="add your favorite artist, song, or playlist here."></div>
+  <div class="things__panel" role="tabpanel" data-panel="movies" contenteditable="true" data-placeholder="add your favorite movie or show here."></div>
+  <div class="things__panel" role="tabpanel" data-panel="food" contenteditable="true" data-placeholder="add your favorite meal, snack, or drink here."></div>
+  <div class="things__panel" role="tabpanel" data-panel="colors" contenteditable="true" data-placeholder="add your favorite colors here."></div>
+  <div class="things__panel" role="tabpanel" data-panel="places" contenteditable="true" data-placeholder="add a place you love or dream of here."></div>
+  <div class="things__panel" role="tabpanel" data-panel="hobbies" contenteditable="true" data-placeholder="add what you do in your downtime here."></div>
+  <div class="things__panel" role="tabpanel" data-panel="joys" contenteditable="true" data-placeholder="add something that makes you happy here."></div>
+</div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+      <h2 class="section-heading reveal">a few frames of her</h2>
+      <div class="gallery__grid">
+        <button class="gallery__item gallery__item--large reveal" data-full="TWO.png">
+          <img src="ONE.jpeg" alt="Photo of Muna" loading="lazy">
+        </button>
+        <button class="gallery__item reveal" data-full="images/gallery/gallery-2.png">
+          <img src="TWO.png" alt="Photo of Muna" loading="lazy">
+        </button>
+        <button class="gallery__item reveal" data-full="images/gallery/gallery-3.png">
+          <img src="Three.png" alt="Photo of Muna" loading="lazy">
+        </button>
+        <button class="gallery__item reveal" data-full="images/muna-hero.png">
+          <img src="Four.png" alt="Photo of Muna" loading="lazy">
+        </button>
+        <button class="gallery__item reveal" data-full="images/muna-hero-2.png">
+          <img src="muna-hero.png" alt="Photo of Muna" loading="lazy">
+        </button>
+      </div>
+    </section>
+
+    <!-- HARD DAYS -->
+    <section class="hard-days" id="hard-days">
+      <button class="hard-days__trigger reveal" id="hardDaysBtn" aria-expanded="false" aria-controls="hardDaysMessage">
+        open when things feel like too much
+      </button>
+      <div class="hard-days__message" id="hardDaysMessage" hidden>
+        <p>Hey, Love.
+
+If you're reading this because today feels like a lot, I just want you to stop for a moment and breathe.
+
+You don't have to solve everything right now. It's okay to step back, be quiet, rest, and just exist for a while.
+
+I hope you never forget that you're doing better than you think you are. I'm genuinely proud of you — of your strength, your heart, and the way you keep going even when things aren't easy.
+
+So take your time. Have your little moment. Come back to yourself.
+
+And if you need someone to remind you that you're capable, I'll happily do it.
+
+Now breathe. 🤍</p>
+      </div>
+    </section>
+
+    <!-- FINAL SECTION -->
+    <section class="final" id="final">
+      <span class="final__mark" aria-hidden="true">✦</span>
+      <p class="final__text reveal">made for You❤️,<br>with a little more thought<br>than you probably realize.</p>
+    </section>
+
+    <!-- discreet easter egg trigger, tucked into the footer -->
+    <footer class="site-footer">
+  <button class="egg-trigger" id="eggTrigger" aria-label="A little something extra">✦</button>
+</footer>
+
+  </main>
+
+  <!-- EASTER EGG MODAL -->
+  <div class="egg-modal" id="eggModal" hidden>
+    <div class="egg-modal__content">
+      <p class="egg-modal__found">you found it.</p>
+      <p class="egg-modal__message">You actually found this. 😭
+
+I could've hidden anything here, but I think I wanted you to find this one.
+
+I don't know exactly where this little thing we're building between us is going, and honestly, I don't think I need to know yet.
+
+I just know that getting to know you has become something I genuinely enjoy.
+
+There's something about you — the way you have your own little world, the way you value your space, the way you are just... you. I don't think you realize how lovely that is.
+
+So this is just a tiny reminder that somewhere out here, there's someone who thinks you're pretty special.
+
+No pressure. No expectations.
+
+Just you, being you.
+
+And me being really glad I got to meet you. 🤍
+</p>
+      <button class="egg-modal__close" id="eggClose" aria-label="Close">close</button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close image">×</button>
+    <img src="" alt="" id="lightboxImage" class="lightbox__image">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
